@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+   background: #0f172a;
+  color: #e3e3e3;
+}
+
+/* ── CONTAINER ── */
+.container {
+  display: flex;
+  min-height: calc(100vh - 60px);
+}
+
+/* ── DASHBOARD CONTENT ── */
+.dashboard-content {
+  flex: 1;
+  padding: 2rem;
+  margin-left: 250px;
+}
+
+.dashboard-content h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #ececec;
+}
+
+/* ── CARDS ── */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px; /* ← espaço entre os cards */
+  padding: 1rem;
+}
+
+.stats-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e2e4ea;
+}
+
+.stats-card .titulo {
+  font-size: 13px;
+  color: #9ea6b4;
+  margin-bottom: 8px;
+}
+
+.stats-card .valor {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    display: none; /* esconde a sidebar no mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
