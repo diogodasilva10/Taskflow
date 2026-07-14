@@ -92,8 +92,8 @@ Este projeto foi desenvolvido para praticar conceitos de desenvolvimento Front-e
 
 **Diogo da Silva**
 
-- GitHub: https://github.com/seu-usuario
-- LinkedIn: https://linkedin.com/in/seu-perfil
+- GitHub: https://github.com/diogodasilva10
+- LinkedIn: https://www.linkedin.com/in/diogo-da-silva-518355332/
 
 ---
 
