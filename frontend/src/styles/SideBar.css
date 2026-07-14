@@ -1,38 +1,92 @@
 .sidebar {
-  width: 250px;
-  height: 100vh;
+    width: 240px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
 
-  position: fixed;
-  top: 0;
-  left: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
 
-  background: #0f172a;
+    padding: 25px 15px;
 
-  padding: 20px;
-  box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    transition: transform .3s ease;
+
+    z-index: 1500;
 }
 
 .logo {
-  color: white;
-  margin-bottom: 30px;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 .sidebar a {
-  text-decoration: none;
-  color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-  padding: 14px;
-  border-radius: 10px;
+    color: white;
+    text-decoration: none;
 
-  transition: 0.3s;
+    padding: 12px;
+    border-radius: 10px;
 }
 
-.sidebar a:hover {
-  background: #1e293b;
-  color: white;
-  transform: translateX(5px);
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+}
+
+.menu-btn {
+    display: none;
+
+    position: fixed;
+
+    top: 15px;
+    left: 15px;
+
+    z-index: 2000;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+    .sidebar {
+        transform: translateX(0);
+    }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+
+    @media (max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .sidebar{
+        left: -260px;
+        transform: none;
+    }
+
+    .sidebar.active{
+        left: 0;
+    }
+
+}
 }

@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import SideBar from "../components/Sidebar";
 import '../styles/Tasks.css'
+import TaskForm from "../components/TaskForm";
+import TaskCard from "../components/TaskCard";
+import { useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
 
 export default function TaskFlow() {
   /*
@@ -9,21 +13,22 @@ export default function TaskFlow() {
   setTarefa = função para alterar o valor
    */
    
-  const [tarefa, setTarefa] = useState("");
-  const [tarefas, setTarefas] = useState([]); //aqui guardando todas as tarefas
+  const { tarefas, setTarefas } = useContext(TaskContext);
+  //aqui guardando todas as tarefas
   const [editandoId, setEditandoId] = useState(null) // serve para saber qual tarefa esta sendo editada
+  const [tarefa, setTarefa] = useState(""); 
+  const [descricao, setDescricao] = useState("")
+  const [status, setStatus] = useState("Pendente");
+const [prioridade, setPrioridade] = useState("Média");
+ 
 
  useEffect(() => {
-    const tarefasSalvas =
-      localStorage.getItem("tarefas");
+  const tarefasSalvas = localStorage.getItem("tarefas");
 
-    if (tarefasSalvas) {
-       (
-        JSON.parse(tarefasSalvas)
-      );
-    }
-  }, []);
-
+  if (tarefasSalvas) {
+    setTarefas(JSON.parse(tarefasSalvas));
+  }
+}, []);
   useEffect(() => {
     localStorage.setItem(
       "tarefas",
@@ -33,15 +38,27 @@ export default function TaskFlow() {
 
    //Create
   function adicionarTarefa() {
-    if (!tarefa.trim()) return; // trim: remove espaços
+    // Verifica se o título está vazio
+  if (!tarefa.trim()) return;
 
-    const novaTarefa = {
-      id: Date.now(),
-      titulo: tarefa
-    }
+  // Cria o objeto da nova tarefa
+  const novaTarefa = {
+    id: Date.now(),
+    titulo: tarefa,
+    descricao: descricao,
+    status: status,
+    prioridade: prioridade,
+    dataCriacao: new Date().toLocaleDateString("pt-BR")
+  };
 
-    setTarefas([...tarefas, novaTarefa]);
-    setTarefa("");
+  // Adiciona a nova tarefa ao array
+  setTarefas([...tarefas, novaTarefa]);
+
+  // Limpa os campos do formulário
+  setTarefa("");
+  setDescricao("");
+  setStatus("Pendente");
+  setPrioridade("Média");
   }
   // delete
   function apagarTarefa(id){
@@ -69,48 +86,42 @@ export default function TaskFlow() {
     setTarefa("")
     setEditandoId(null)
   }
-
+ console.log(tarefas)
   return (
-    <div>
+    
+  <>
+    <SideBar />
+
+    <main className="tasks-page">
       <h1>Minha Lista de Tarefas</h1>
 
-      <input
-        type="text"
-        placeholder="Digite uma tarefa"
-        value={tarefa}
-        onChange={(e) => setTarefa(e.target.value)}
+      <TaskForm
+        tarefa={tarefa}
+        setTarefa={setTarefa}
+        descricao={descricao}
+        setDescricao={setDescricao}
+        prioridade={prioridade}
+        setPrioridade={setPrioridade}
+        status={status}
+        setStatus={setStatus}
+        editandoId={editandoId}
+        adicionarTarefa={adicionarTarefa}
+        salvarEdicao={salvarEdicao}
       />
 
-      <button
-  onClick={
-    editandoId !== null
-      ? salvarEdicao
-      : adicionarTarefa
-  }
->
-  {editandoId !== null ? "Salvar" : "Adicionar"}
-</button>
-
-      
       <ul>
-    {tarefas.map((item) => (
-       <li key={item.id}>
-          {item.titulo}
- 
-          <button onClick={() => editarTarefa(item.id)}>
-            Editar
-          </button>
-         
-
-          <button onClick={() => apagarTarefa(item.id)}>
-             Excluir
-          </button>
-
-          
-        </li>
-      ))}
-</ul>
-      <SideBar />
-    </div>
-  );
+        {tarefas.map((item) => (
+          <TaskCard
+            key={item.id}
+            tarefa={item}
+            onEditar={editarTarefa}
+            onExcluir={apagarTarefa}
+          />
+        ))}
+      </ul>
+    </main>
+  </>
+);
+    
+  ;
 }

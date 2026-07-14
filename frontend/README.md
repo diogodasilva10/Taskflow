@@ -1,16 +1,102 @@
-# React + Vite
+# 🚀 TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O TaskFlow é uma aplicação de gerenciamento de tarefas desenvolvida com React, focada em uma interface moderna, responsiva e intuitiva para organização de atividades.
 
-Currently, two official plugins are available:
+As tarefas são armazenadas localmente no navegador utilizando **LocalStorage**, permitindo que os dados permaneçam salvos mesmo após atualizar a página.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 📊 Dashboard
+- ✅ CRUD completo de tarefas
+- 💾 Persistência de dados com LocalStorage
+- 👤 Página de Perfil
+- 📱 Layout totalmente responsivo
+- 📂 Organização por componentes
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tecnologias
+
+- React
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
+- LocalStorage
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+src/
+├── assets/
+├── components/
+├── context/
+├── pages/
+├── styles/
+├── App.jsx
+├── main.jsx
+```
+
+---
+
+## 🚀 Como executar
+
+Clone o repositório
+
+```bash
+git clone https://github.com/seu-usuario/taskflow.git
+```
+
+Entre na pasta
+
+```bash
+cd taskflow
+```
+
+Instale as dependências
+
+```bash
+npm install
+```
+
+Execute o projeto
+
+```bash
+npm run dev
+```
+
+---
+
+## 📱 Responsividade
+
+A aplicação foi desenvolvida para oferecer uma boa experiência em diferentes tamanhos de tela:
+
+- Desktop
+- Tablet
+- Smartphone
+
+---
+
+## 🎯 Objetivo
+
+Este projeto foi desenvolvido para praticar conceitos de desenvolvimento Front-end utilizando React, com foco na criação de interfaces modernas, reutilização de componentes, gerenciamento de estado e persistência de dados no navegador.
+
+---
+
+## 👨‍💻 Autor
+
+**Diogo da Silva**
+
+- GitHub: https://github.com/seu-usuario
+- LinkedIn: https://linkedin.com/in/seu-perfil
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
